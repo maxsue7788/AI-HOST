@@ -1,0 +1,282 @@
+# 知识蒸馏引擎配置
+# Knowledge Distillation Engine Configuration
+
+# 蒸馏方法配置
+distillation:
+  method: "logits"  # logits/features/relational/attention
+  temperature: 2.0
+  alpha: 0.5  # 蒸馏损失权重
+  beta: 0.5   # 学生损失权重
+
+  # 教师模型配置
+  teacher:
+    model_name: "bert-large-uncased"
+    pretrained: true
+    freeze_weights: true
+
+  # 学生模型配置
+  student:
+    model_name: "bert-base-uncased"
+    pretrained: true
+    architecture: "transformer"  # transformer/cnn/rnn
+
+# 训练配置
+training:
+  # 基本训练参数
+  batch_size: 32
+  learning_rate: 5e-5
+  weight_decay: 0.01
+  max_epochs: 10
+  warmup_steps: 500
+
+  # 优化器
+  optimizer:
+    type: "adamw"
+    beta1: 0.9
+    beta2: 0.999
+    eps: 1e-8
+
+  # 学习率调度
+  scheduler:
+    type: "cosine"
+    num_warmup_steps: 500
+    num_training_steps: 10000
+
+  # 早停
+  early_stopping:
+    enabled: true
+    patience: 3
+    min_delta: 0.001
+
+  # 梯度裁剪
+  gradient_clipping:
+    enabled: true
+    max_norm: 1.0
+
+# 数据配置
+data:
+  # 数据集
+  datasets:
+    train:
+      name: "distillation_train"
+      type: "text_classification"
+      path: "data/train"
+      format: "json"
+
+    validation:
+      name: "distillation_val"
+      type: "text_classification"
+      path: "data/val"
+      format: "json"
+
+  # 数据加载器
+  dataloader:
+    num_workers: 4
+    pin_memory: true
+    persistent_workers: true
+
+  # 数据预处理
+  preprocessing:
+    tokenizer:
+      name: "bert-base-uncased"
+      max_length: 512
+      truncation: true
+      padding: "max_length"
+
+    augmentation:
+      enabled: false
+      methods: ["synonym_replacement", "random_swap"]
+
+# 蒸馏策略配置
+strategies:
+  # Logits蒸馏
+  logits:
+    enabled: true
+    temperature: 2.0
+    loss_function: "kl_divergence"
+
+  # 特征蒸馏
+  features:
+    enabled: false
+    layers: [6, 9, 12]  # 蒸馏的层
+    loss_weight: 0.1
+    projection_dim: 768
+
+  # 关系蒸馏
+  relational:
+    enabled: false
+    attention_heads: true
+    value_relations: false
+    loss_weight: 0.05
+
+  # 注意力蒸馏
+  attention:
+    enabled: false
+    layers: [3, 6, 9, 12]
+    loss_weight: 0.1
+
+# 自适应蒸馏配置
+adaptive_distillation:
+  enabled: true
+
+  # 动态温度调整
+  dynamic_temperature:
+    enabled: true
+    min_temp: 1.0
+    max_temp: 5.0
+    adjustment_interval: 100
+
+  # 多教师融合
+  multi_teacher:
+    enabled: false
+    teachers:
+      - name: "bert-large"
+        weight: 0.7
+      - name: "gpt2-medium"
+        weight: 0.3
+
+  # 课程学习
+  curriculum_learning:
+    enabled: true
+    stages:
+      - name: "warmup"
+        epochs: 2
+        temperature: 1.0
+        alpha: 0.3
+      - name: "main"
+        epochs: 6
+        temperature: 2.0
+        alpha: 0.5
+      - name: "fine_tune"
+        epochs: 2
+        temperature: 3.0
+        alpha: 0.7
+
+# 量化配置
+quantization:
+  enabled: false
+  method: "dynamic"  # static/dynamic
+  target_precision: "int8"
+
+  # 量化感知训练
+  qat:
+    enabled: false
+    calibration_samples: 1000
+    calibration_dataset: "data/calibration"
+
+# 剪枝配置
+pruning:
+  enabled: false
+  method: "magnitude"  # magnitude/structured/movement
+  target_sparsity: 0.3
+  schedule: "linear"
+
+  # 结构化剪枝
+  structured:
+    enabled: false
+    prune_heads: true
+    prune_layers: false
+
+# 模型压缩配置
+compression:
+  enabled: true
+  techniques:
+    - "quantization"
+    - "pruning"
+    - "knowledge_distillation"
+
+  # 目标指标
+  targets:
+    model_size_reduction: 0.5
+    inference_speed_improvement: 2.0
+    accuracy_retention: 0.95
+
+# 评估配置
+evaluation:
+  enabled: true
+  metrics:
+    - "accuracy"
+    - "f1_score"
+    - "model_size"
+    - "inference_time"
+    - "compression_ratio"
+
+  # 基准测试
+  benchmarks:
+    enabled: true
+    datasets: ["glue", "squad"]
+    batch_sizes: [1, 4, 16, 32]
+
+# 设备和性能配置
+device:
+  type: "auto"  # auto/cuda/cpu
+  gpu_id: 0
+  precision: "float32"
+
+  # 分布式训练
+  distributed:
+    enabled: false
+    backend: "nccl"
+    world_size: 1
+
+# 日志和监控配置
+logging:
+  level: "INFO"
+  format: "json"
+  file: "knowledge_distillation/logs/distillation.log"
+
+  # TensorBoard
+  tensorboard:
+    enabled: true
+    log_dir: "knowledge_distillation/logs/tensorboard"
+
+  # 监控指标
+  monitoring:
+    enabled: true
+    metrics:
+      - "distillation_loss"
+      - "student_accuracy"
+      - "teacher_accuracy"
+      - "model_size"
+      - "inference_speed"
+
+# 检查点配置
+checkpoint:
+  enabled: true
+  save_path: "knowledge_distillation/checkpoints"
+  save_frequency: 1  # 每个epoch保存
+  max_checkpoints: 5
+
+  # 最佳模型保存
+  best_model:
+    enabled: true
+    metric: "accuracy"
+    mode: "max"
+
+# 实验配置
+experiment:
+  name: "knowledge_distillation_v1.0"
+  tracking: true
+  seed: 42
+
+  # 参数搜索
+  parameter_search:
+    enabled: false
+    method: "grid"
+    parameters:
+      temperature: [1.0, 2.0, 3.0]
+      alpha: [0.3, 0.5, 0.7]
+      learning_rate: [1e-5, 5e-5, 1e-4]
+
+  # 消融实验
+  ablation_study:
+    enabled: false
+    variants:
+      - "baseline"
+      - "logits_only"
+      - "features_only"
+      - "attention_only"
+      - "full_distillation"
+
+
+

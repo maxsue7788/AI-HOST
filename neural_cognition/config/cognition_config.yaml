@@ -1,0 +1,149 @@
+# 神经元认知系统配置
+# Neural Cognition System Configuration
+
+# 神经元系统配置
+neuron_system:
+  perception_neurons: 256
+  memory_neurons: 512
+  cognition_neurons: 128
+  emotion_neurons: 64
+  execution_neurons: 32
+
+  # 神经元参数
+  neuron_params:
+    activation_threshold: 0.5
+    learning_rate: 0.01
+    decay_rate: 0.95
+    plasticity: 0.8
+
+# 记忆系统配置
+memory_system:
+  sensory_memory:
+    capacity: 100
+    retention_time: 30  # 秒
+
+  working_memory:
+    capacity: 7  # Miller's Law: 7±2
+    chunk_size: 3
+    interference_decay: 0.9
+
+  long_term_memory:
+    capacity: -1  # 无限
+    consolidation_threshold: 0.7
+    forgetting_rate: 0.001
+    retrieval_strength: 0.8
+
+# 认知循环配置
+cognitive_loop:
+  perception_threshold: 0.3
+  decision_threshold: 0.7
+  execution_timeout: 30  # 秒
+  feedback_delay: 0.1
+
+  # 循环参数
+  max_iterations: 100
+  convergence_threshold: 0.01
+  adaptation_rate: 0.05
+
+# 情感系统配置
+emotion_system:
+  basic_emotions:
+    - "joy"
+    - "sadness"
+    - "anger"
+    - "fear"
+    - "surprise"
+    - "disgust"
+    - "anticipation"
+    - "trust"
+
+  emotion_params:
+    intensity_range: [0.0, 1.0]
+    decay_rate: 0.95
+    influence_weight: 0.3
+    mood_persistence: 0.8
+
+  # 情感对认知的影响
+  emotion_influence:
+    positive_boost: 1.2
+    negative_penalty: 0.8
+    neutral_baseline: 1.0
+
+# 学习和适应配置
+learning:
+  hebbian_learning:
+    enabled: true
+    learning_rate: 0.01
+    threshold: 0.5
+    max_weight: 1.0
+
+  reinforcement_learning:
+    enabled: true
+    reward_scale: 1.0
+    punishment_scale: -1.0
+    temporal_discount: 0.9
+
+  adaptation:
+    enabled: true
+    adaptation_rate: 0.01
+    exploration_rate: 0.1
+    exploitation_rate: 0.9
+
+# 推理引擎配置
+reasoning_engine:
+  symbolic_reasoning:
+    enabled: true
+    max_depth: 5
+    confidence_threshold: 0.8
+
+  neural_reasoning:
+    enabled: true
+    similarity_threshold: 0.7
+    pattern_recognition: true
+
+  hybrid_reasoning:
+    enabled: true
+    symbolic_weight: 0.6
+    neural_weight: 0.4
+
+# 性能配置
+performance:
+  device: "auto"
+  batch_processing: false
+  parallel_processing: true
+  memory_optimization: true
+
+  # 计算优化
+  computation:
+    use_gpu: true
+    precision: "float32"
+    cache_enabled: true
+
+# 监控和调试配置
+monitoring:
+  enabled: true
+  log_level: "INFO"
+  metrics:
+    - "cognitive_load"
+    - "memory_usage"
+    - "emotion_stability"
+    - "decision_accuracy"
+
+  debug_mode: false
+  trace_execution: false
+
+# 实验配置
+experiment:
+  tracking:
+    enabled: true
+    experiment_name: "neural_cognition_v1.0"
+    parameters:
+      - name: "neuron_count"
+        value: 960
+      - name: "memory_capacity"
+        value: 1000
+      - name: "learning_rate"
+        value: 0.01
+
+
+

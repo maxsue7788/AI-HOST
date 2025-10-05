@@ -1,0 +1,237 @@
+# 多模态融合引擎配置
+# Multimodal Fusion Engine Configuration
+
+# 模型配置
+model:
+  # 编码器配置
+  text_encoder:
+    name: "bert-base-chinese"
+    max_length: 512
+    hidden_size: 768
+    num_layers: 12
+    num_heads: 12
+
+  image_encoder:
+    name: "vit-base-patch16-224"
+    image_size: 224
+    patch_size: 16
+    hidden_size: 768
+    num_layers: 12
+    num_heads: 12
+
+  video_encoder:
+    name: "timesformer"
+    num_frames: 8
+    frame_interval: 1
+    image_size: 224
+    hidden_size: 768
+    num_layers: 12
+    num_heads: 12
+
+  # 融合配置
+  fusion:
+    method: "cross_attention"  # early/late/cross_attention/dynamic
+    fusion_dim: 768
+    num_heads: 12
+    num_layers: 6
+    dropout: 0.1
+    activation: "gelu"
+
+  # 解码器配置
+  decoder:
+    hidden_size: 768
+    num_layers: 6
+    num_heads: 12
+    dropout: 0.1
+
+# 训练配置
+training:
+  # 基本训练参数
+  batch_size: 32
+  learning_rate: 2e-5
+  weight_decay: 0.01
+  max_epochs: 50
+  warmup_steps: 1000
+
+  # 优化器配置
+  optimizer:
+    name: "adamw"
+    betas: [0.9, 0.999]
+    eps: 1e-8
+
+  # 学习率调度器
+  scheduler:
+    name: "cosine"
+    num_warmup_steps: 1000
+    num_training_steps: 50000
+
+  # 梯度裁剪
+  gradient_clipping:
+    max_norm: 1.0
+    norm_type: 2
+
+  # 混合精度训练
+  mixed_precision: true
+  fp16_opt_level: "O1"
+
+  # 分布式训练
+  distributed: false
+  world_size: 1
+  rank: 0
+  local_rank: 0
+
+# 数据配置
+data:
+  # 数据集配置
+  datasets:
+    - name: "coco"
+      type: "image_caption"
+      path: "data/coco"
+      split: "train"
+    - name: "flickr"
+      type: "image_text"
+      path: "data/flickr"
+      split: "train"
+
+  # 数据加载器配置
+  dataloader:
+    batch_size: 32
+    num_workers: 4
+    shuffle: true
+    pin_memory: true
+    drop_last: true
+
+  # 数据预处理
+  preprocessing:
+    text:
+      tokenizer: "bert-base-chinese"
+      max_length: 512
+      truncation: true
+      padding: "max_length"
+
+    image:
+      resize: 224
+      center_crop: true
+      normalize:
+        mean: [0.485, 0.456, 0.406]
+        std: [0.229, 0.224, 0.225]
+
+    video:
+      num_frames: 8
+      frame_interval: 1
+      resize: 224
+      normalize:
+        mean: [0.485, 0.456, 0.406]
+        std: [0.229, 0.224, 0.225]
+
+# 推理配置
+inference:
+  # 基本推理参数
+  batch_size: 32
+  max_length: 512
+  num_beams: 5
+  length_penalty: 1.0
+  repetition_penalty: 1.2
+
+  # 设备配置
+  device: "auto"  # auto/cuda/cpu
+  gpu_memory_fraction: 0.9
+
+  # 量化配置
+  quantization:
+    enabled: false
+    bits: 8
+    method: "dynamic"
+
+  # 缓存配置
+  cache:
+    enabled: true
+    max_size: 1000
+    ttl: 3600
+
+# 评估配置
+evaluation:
+  # 评估数据集
+  eval_datasets:
+    - name: "coco_val"
+      type: "image_caption"
+      path: "data/coco"
+      split: "val"
+
+  # 评估指标
+  metrics:
+    - name: "bleu"
+      params: {"n_gram": 4}
+    - name: "rouge"
+      params: {}
+    - name: "meteor"
+      params: {}
+    - name: "cider"
+      params: {}
+
+  # 评估频率
+  eval_steps: 500
+  save_steps: 1000
+  log_steps: 100
+
+# 日志配置
+logging:
+  level: "INFO"
+  format: "json"
+  file: "multimodal_fusion/logs/fusion.log"
+  max_file_size: "100MB"
+  backup_count: 5
+
+  # TensorBoard配置
+  tensorboard:
+    enabled: true
+    log_dir: "multimodal_fusion/logs/tensorboard"
+
+  # Weights & Biases配置
+  wandb:
+    enabled: false
+    project: "multimodal-fusion"
+    entity: "multimodal-mind"
+
+# 性能监控配置
+monitoring:
+  enabled: true
+  metrics:
+    - "loss"
+    - "accuracy"
+    - "bleu_score"
+    - "inference_time"
+    - "memory_usage"
+
+  alerts:
+    - name: "high_loss"
+      metric: "loss"
+      condition: ">"
+      threshold: 5.0
+      action: "log"
+
+    - name: "low_accuracy"
+      metric: "accuracy"
+      condition: "<"
+      threshold: 0.1
+      action: "log"
+
+# 实验跟踪配置
+experiment_tracking:
+  enabled: true
+  experiment_name: "multimodal_fusion_v1.0"
+  tags:
+    - "multimodal"
+    - "fusion"
+    - "transformer"
+
+  parameters:
+    - name: "fusion_method"
+      value: "cross_attention"
+    - name: "model_size"
+      value: "base"
+    - name: "batch_size"
+      value: 32
+
+
+

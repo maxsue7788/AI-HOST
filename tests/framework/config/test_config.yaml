@@ -1,0 +1,117 @@
+# MultimodalMind 测试框架配置
+# Test Framework Configuration for MultimodalMind
+
+# 测试执行配置
+test_execution:
+  framework: "pytest"  # pytest/unittest
+  parallel_workers: 4
+  timeout: 300  # 秒
+  retry_failed: true
+  max_retries: 3
+  fail_fast: false
+
+# 覆盖率配置
+coverage:
+  enabled: true
+  source_dirs:
+    - "multimodal_fusion/src"
+    - "gpu_inference/src"
+    - "self_learning/src"
+    - "knowledge_distillation/src"
+    - "neural_cognition/src"
+    - "decision_engine/src"
+    - "metaverse_interface/src"
+    - "core/src"
+  exclude_patterns:
+    - "*/tests/*"
+    - "*/__pycache__/*"
+    - "*/examples/*"
+    - "*.pyc"
+  min_coverage: 80.0
+  fail_under_coverage: true
+  report_formats: ["html", "json", "xml"]
+
+# 报告配置
+reporting:
+  output_dir: "test_reports"
+  formats: ["html", "json", "junit"]
+  include_screenshots: false
+  trend_analysis: true
+  archive_old_reports: true
+  max_archives: 10
+
+# 性能测试配置
+performance:
+  enabled: false
+  benchmark_dir: "benchmarks"
+  baseline_file: "baseline.json"
+  compare_with_baseline: true
+  performance_thresholds:
+    max_regression: 5.0  # 最大性能回归百分比
+
+# CI/CD 集成配置
+ci_integration:
+  enabled: true
+  github_actions: true
+  upload_artifacts: true
+  artifact_name: "test-results"
+  quality_gates:
+    - name: "unit_test_coverage"
+      metric: "coverage"
+      operator: ">="
+      threshold: 80.0
+      action: "fail"
+    - name: "test_pass_rate"
+      metric: "pass_rate"
+      operator: ">="
+      threshold: 95.0
+      action: "fail"
+
+# 测试环境配置
+environment:
+  python_version: ">=3.8"
+  required_packages:
+    - "pytest>=6.0.0"
+    - "pytest-cov>=2.12.0"
+    - "pytest-html>=3.1.0"
+  optional_packages:
+    - "pytest-xdist>=2.5.0"
+    - "pytest-benchmark>=3.4.0"
+
+# 模块特定配置
+modules:
+  multimodal_fusion:
+    test_timeout: 60
+    required_coverage: 85.0
+
+  gpu_inference:
+    test_timeout: 120
+    required_coverage: 80.0
+    gpu_required: true
+
+  self_learning:
+    test_timeout: 300
+    required_coverage: 75.0
+
+  knowledge_distillation:
+    test_timeout: 180
+    required_coverage: 80.0
+
+  neural_cognition:
+    test_timeout: 240
+    required_coverage: 70.0
+
+  decision_engine:
+    test_timeout: 90
+    required_coverage: 85.0
+
+  metaverse_interface:
+    test_timeout: 150
+    required_coverage: 75.0
+
+  core:
+    test_timeout: 60
+    required_coverage: 90.0
+
+
+

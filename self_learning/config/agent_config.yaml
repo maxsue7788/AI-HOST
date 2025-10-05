@@ -1,0 +1,207 @@
+# AI自我学习代理配置
+# Self-Learning Agent Configuration
+
+# 学习算法配置
+learning:
+  algorithm: "reinforcement_learning"  # reinforcement_learning/evolutionary_learning
+  strategy: "hybrid"  # online/offline/hybrid/active
+
+  # 基本学习参数
+  learning_rate: 0.0003
+  gamma: 0.99  # 折扣因子
+  tau: 0.005   # 软更新系数
+  batch_size: 64
+
+  # 优化器配置
+  optimizer:
+    type: "adam"
+    beta1: 0.9
+    beta2: 0.999
+    weight_decay: 0.0001
+
+  # 学习率调度
+  scheduler:
+    type: "cosine"
+    warmup_steps: 1000
+    min_lr: 1e-6
+
+# 经验回放配置
+experience_replay:
+  enabled: true
+  buffer_type: "prioritized"  # standard/prioritized/compressed
+
+  # 标准缓冲区配置
+  capacity: 100000
+  alpha: 0.6  # 优先级指数
+  beta: 0.4   # 重要性采样权重
+  beta_increment: 0.001
+
+  # 压缩配置
+  compression:
+    enabled: false
+    threshold: 0.8
+    similarity_threshold: 0.9
+
+# 主动学习配置
+active_learning:
+  enabled: true
+  strategy: "uncertainty_sampling"  # uncertainty_sampling/query_by_committee/random
+
+  # 不确定性采样
+  uncertainty:
+    method: "entropy"  # entropy/least_confident/margin
+    threshold: 0.8
+    query_budget: 1000
+
+  # 查询策略
+  query_strategy:
+    batch_size: 10
+    diversity_weight: 0.3
+    representativeness_weight: 0.7
+
+# 遗忘预防配置
+forgetting_prevention:
+  enabled: true
+  methods:
+    - "elastic_weight_consolidation"
+    - "knowledge_distillation"
+    - "rehearsal"
+
+  # 弹性权重整合 (EWC)
+  ewc:
+    enabled: true
+    lambda_ewc: 0.1
+    fisher_sample_size: 1000
+
+  # 知识蒸馏
+  distillation:
+    enabled: true
+    temperature: 2.0
+    alpha: 0.5
+
+  # 排练学习
+  rehearsal:
+    enabled: true
+    rehearsal_ratio: 0.1
+    memory_budget: 1000
+
+# 模型架构配置
+model:
+  type: "dqn"  # dqn/ppo/sac
+
+  # DQN配置
+  dqn:
+    hidden_dims: [256, 128]
+    activation: "relu"
+    target_update_freq: 1000
+
+  # 策略网络配置
+  policy:
+    network_type: "mlp"
+    layers: [128, 64]
+    activation: "tanh"
+
+  # 值网络配置
+  value:
+    network_type: "mlp"
+    layers: [128, 64]
+    activation: "relu"
+
+# 环境配置
+environment:
+  type: "multimodal"  # gym/atari/multimodal/custom
+
+  # 多模态环境
+  multimodal:
+    modalities: ["text", "image", "audio"]
+    observation_space: "auto"
+    action_space: "discrete"
+
+  # 奖励函数
+  reward:
+    scale: 1.0
+    shaping: true
+    sparse: false
+    clip: [-10, 10]
+
+# 训练配置
+training:
+  episodes: 10000
+  max_steps_per_episode: 1000
+  eval_frequency: 100
+  save_frequency: 1000
+
+  # 早停
+  early_stopping:
+    enabled: true
+    patience: 100
+    min_delta: 0.01
+
+  # 检查点
+  checkpoint:
+    enabled: true
+    save_path: "self_learning/checkpoints"
+    max_checkpoints: 5
+
+# 评估配置
+evaluation:
+  enabled: true
+  eval_episodes: 10
+  render: false
+  deterministic: true
+
+  # 指标
+  metrics:
+    - "mean_reward"
+    - "success_rate"
+    - "episode_length"
+    - "convergence_time"
+
+# 设备和性能配置
+device:
+  type: "auto"  # auto/cuda/cpu
+  gpu_id: 0
+  precision: "float32"  # float32/float16
+
+  # 多GPU配置
+  multi_gpu:
+    enabled: false
+    strategy: "data_parallel"
+
+# 日志和监控配置
+logging:
+  level: "INFO"
+  format: "json"
+  file: "self_learning/logs/agent.log"
+
+  # TensorBoard配置
+  tensorboard:
+    enabled: true
+    log_dir: "self_learning/logs/tensorboard"
+
+  # 监控指标
+  monitoring:
+    enabled: true
+    metrics:
+      - "reward"
+      - "loss"
+      - "epsilon"
+      - "buffer_size"
+
+# 实验配置
+experiment:
+  name: "self_learning_agent_v1.0"
+  seed: 42
+  tags: ["reinforcement_learning", "active_learning", "lifelong_learning"]
+
+  # 超参数搜索
+  hyperparameter_search:
+    enabled: false
+    method: "grid"  # grid/random/bayesian
+    parameters:
+      learning_rate: [0.0001, 0.0003, 0.001]
+      gamma: [0.95, 0.99, 0.995]
+      batch_size: [32, 64, 128]
+
+
+

@@ -1,0 +1,227 @@
+# 自我决策引擎配置
+# Self-Decision Engine Configuration
+
+# 决策算法配置
+decision_algorithm:
+  primary: "ahp"  # ahp/topsis/vikor/hybrid
+  fallback: "topsis"
+  ensemble: false
+
+  # 算法参数
+  ahp:
+    consistency_threshold: 0.1
+    max_iterations: 100
+    normalization: "sum"  # sum/vector
+
+  topsis:
+    distance_metric: "euclidean"  # euclidean/manhattan
+    ideal_solution_method: "max_min"  # max_min/percentile
+
+  vikor:
+    v_weight: 0.5  # 决策机制权重
+    compromise_solution_threshold: 0.25
+
+# 风险评估配置
+risk_assessment:
+  enabled: true
+  dimensions:
+    - "execution_risk"
+    - "cost_risk"
+    - "time_risk"
+    - "quality_risk"
+    - "ethical_risk"
+    - "legal_risk"
+
+  # 风险指标
+  risk_metrics:
+    execution_risk:
+      weight: 0.25
+      thresholds: {"low": 0.2, "medium": 0.5, "high": 0.8}
+
+    cost_risk:
+      weight: 0.20
+      thresholds: {"low": 0.3, "medium": 0.6, "high": 0.9}
+
+    ethical_risk:
+      weight: 0.30
+      thresholds: {"low": 0.1, "medium": 0.4, "high": 0.7}
+
+  # 风险计算
+  risk_calculation:
+    method: "weighted_sum"  # weighted_sum/fuzzy_logic/bayesian
+    aggregation: "geometric_mean"  # arithmetic/geometric/harmonic
+
+# 伦理约束配置
+ethical_constraints:
+  enabled: true
+  framework: "multidimensional"  # single/multidimensional
+
+  # 伦理原则
+  principles:
+    fairness:
+      enabled: true
+      weight: 0.25
+      metrics: ["demographic_parity", "equal_opportunity"]
+
+    transparency:
+      enabled: true
+      weight: 0.20
+      metrics: ["explainability", "auditability"]
+
+    accountability:
+      enabled: true
+      weight: 0.20
+      metrics: ["traceability", "responsibility"]
+
+    privacy:
+      enabled: true
+      weight: 0.15
+      metrics: ["data_minimization", "consent_compliance"]
+
+    safety:
+      enabled: true
+      weight: 0.20
+      metrics: ["risk_assessment", "fail_safe_mechanisms"]
+
+  # 伦理评估
+  ethical_evaluation:
+    threshold: 0.8
+    strict_mode: false
+    veto_power: true  # 伦理问题可以否决决策
+
+# 目标管理系统配置
+goal_management:
+  enabled: true
+  hierarchy_levels: 3
+
+  # 目标类型
+  goal_types:
+    - "strategic"
+    - "operational"
+    - "tactical"
+
+  # 目标属性
+  goal_attributes:
+    - "importance"
+    - "urgency"
+    - "feasibility"
+    - "impact"
+
+  # 依赖关系
+  dependency_tracking:
+    enabled: true
+    max_depth: 5
+    cycle_detection: true
+
+# 多准则决策配置
+multi_criteria:
+  enabled: true
+  normalization: "min_max"  # min_max/z_score/vector
+  weighting_method: "ahp"   # ahp/entropy/roc
+
+  # 准则层次
+  criteria_hierarchy:
+    level1:
+      - "efficiency"
+      - "effectiveness"
+      - "ethics"
+
+    level2:
+      efficiency:
+        - "cost"
+        - "time"
+        - "resources"
+
+      effectiveness:
+        - "quality"
+        - "impact"
+        - "sustainability"
+
+      ethics:
+        - "fairness"
+        - "transparency"
+        - "accountability"
+
+# 决策监控配置
+decision_monitoring:
+  enabled: true
+  tracking_level: "detailed"  # basic/detailed/comprehensive
+
+  # 监控指标
+  metrics:
+    - "decision_time"
+    - "decision_quality"
+    - "stakeholder_satisfaction"
+    - "implementation_success"
+    - "outcome_alignment"
+
+  # 阈值设置
+  thresholds:
+    decision_time: 300  # 秒
+    min_quality_score: 0.7
+    min_satisfaction: 0.8
+
+# 反馈学习配置
+feedback_learning:
+  enabled: true
+  learning_rate: 0.01
+  feedback_sources:
+    - "outcome_evaluation"
+    - "stakeholder_feedback"
+    - "performance_metrics"
+
+  # 学习算法
+  learning_algorithm:
+    type: "reinforcement_learning"
+    reward_function: "outcome_based"
+    exploration_rate: 0.1
+
+# 数据和知识库配置
+knowledge_base:
+  enabled: true
+  storage: "memory"  # memory/file/database
+
+  # 案例库
+  case_base:
+    enabled: true
+    similarity_metric: "cosine"
+    retrieval_method: "knn"
+    k_neighbors: 5
+
+  # 规则库
+  rule_base:
+    enabled: true
+    rule_format: "if_then"
+    conflict_resolution: "specificity"
+
+# 性能配置
+performance:
+  device: "cpu"
+  max_alternatives: 100
+  max_criteria: 50
+  cache_enabled: true
+  parallel_processing: false
+
+# 日志和调试配置
+logging:
+  level: "INFO"
+  format: "json"
+  file: "decision_engine/logs/decision.log"
+
+  debug_mode: false
+  trace_decisions: false
+
+# 实验配置
+experiment:
+  name: "decision_engine_v1.0"
+  tracking: true
+  parameters:
+    - name: "algorithm"
+      value: "ahp"
+    - name: "risk_weight"
+      value: 0.3
+    - name: "ethics_weight"
+      value: 0.4
+
+
+

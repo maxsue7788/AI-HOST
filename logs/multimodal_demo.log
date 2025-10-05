@@ -1,0 +1,20 @@
+2025-10-05 12:01:31.332 | INFO     | multimodal_demo | MultimodalDemo initialized
+2025-10-05 12:01:31.332 | INFO     | multimodal_demo | Starting system initialization
+2025-10-05 12:01:31.389 | ERROR    | multimodal_demo | Demo failed: ModuleInfo.__init__() got an unexpected keyword argument 'config'
+2025-10-05 12:01:36.391 | INFO     | multimodal_demo | Cleanup completed
+2025-10-05 12:01:56.805 | INFO     | multimodal_demo | MultimodalDemo initialized
+2025-10-05 12:01:56.805 | INFO     | multimodal_demo | Starting system initialization
+2025-10-05 12:01:56.861 | ERROR    | multimodal_demo | Demo failed: '(' was never closed (model_optimizer.py, line 333)
+2025-10-05 12:02:01.887 | INFO     | multimodal_demo | Cleanup completed
+2025-10-05 12:02:13.561 | INFO     | multimodal_demo | MultimodalDemo initialized
+2025-10-05 12:02:13.561 | INFO     | multimodal_demo | Starting system initialization
+2025-10-05 12:02:13.672 | INFO     | multimodal_demo | System initialization completed
+2025-10-05 12:02:13.871 | ERROR    | multimodal_demo | Fusion demo failed: 'object' object has no attribute 'fuse'
+2025-10-05 12:02:13.873 | ERROR    | multimodal_demo | GPU inference demo failed: 'object' object has no attribute 'load_model'
+2025-10-05 12:02:13.873 | INFO     | multimodal_demo | Self-learning agent demo completed
+2025-10-05 12:02:13.874 | INFO     | multimodal_demo | Neural cognition demo completed
+2025-10-05 12:02:13.874 | INFO     | multimodal_demo | Knowledge distillation demo completed
+2025-10-05 12:02:13.874 | INFO     | multimodal_demo | Decision engine demo completed
+2025-10-05 12:02:13.874 | INFO     | multimodal_demo | Metaverse interface demo completed
+2025-10-05 12:02:13.889 | ERROR    | multimodal_demo | Performance report failed: 'SystemMonitor' object has no attribute 'get_performance_stats'
+2025-10-05 12:02:18.890 | INFO     | multimodal_demo | Cleanup completed

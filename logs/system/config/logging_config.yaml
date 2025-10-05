@@ -1,0 +1,146 @@
+# MultimodalMind 系统日志配置
+# System Logging Configuration for MultimodalMind
+
+# 日志收集配置
+log_collection:
+  enabled: true
+  sources:
+    - "file"      # 文件日志
+    - "stream"    # 标准输出流
+    - "api"       # API调用日志
+  batch_size: 100
+  flush_interval: 5  # 秒
+  compression: "gzip"
+  max_buffer_size: 1000
+
+# 日志级别配置
+log_levels:
+  default: "INFO"
+  modules:
+    multimodal_fusion: "DEBUG"
+    gpu_inference: "INFO"
+    self_learning: "INFO"
+    knowledge_distillation: "INFO"
+    neural_cognition: "DEBUG"
+    decision_engine: "INFO"
+    metaverse_interface: "INFO"
+    core: "INFO"
+    tests: "WARNING"
+
+# 日志格式配置
+log_format:
+  json_format: true
+  include_timestamp: true
+  include_level: true
+  include_module: true
+  include_function: true
+  include_line: true
+  include_process: true
+  include_thread: true
+
+# 日志存储配置
+log_storage:
+  backend: "file"  # file/elasticsearch/mongodb
+  base_dir: "logs"
+  max_file_size: "100MB"
+  rotation: "daily"  # daily/hourly/size
+  retention_days: 30
+  compression: "gzip"
+
+  # Elasticsearch 配置 (当 backend 为 elasticsearch 时使用)
+  elasticsearch:
+    hosts: ["localhost:9200"]
+    index_pattern: "multimodal-logs-{date}"
+    username: ""
+    password: ""
+    use_ssl: false
+
+  # MongoDB 配置 (当 backend 为 mongodb 时使用)
+  mongodb:
+    host: "localhost"
+    port: 27017
+    database: "multimodal_logs"
+    collection: "logs"
+    username: ""
+    password: ""
+
+# 日志监控配置
+monitoring:
+  enabled: true
+  real_time_enabled: true
+  check_interval: 60  # 秒
+
+  # 告警规则
+  alert_rules:
+    - name: "error_spike"
+      pattern: "ERROR|CRITICAL"
+      threshold: 10
+      window: "5m"
+      action: "email"
+      recipients: ["admin@multimodal-mind.org"]
+
+    - name: "critical_error"
+      pattern: "CRITICAL"
+      threshold: 1
+      window: "1m"
+      action: "sms"
+      recipients: ["+1234567890"]
+
+    - name: "performance_issue"
+      pattern: "response_time.*>.*5000"
+      threshold: 5
+      window: "10m"
+      action: "webhook"
+      webhook_url: "https://api.monitoring.com/alert"
+
+# 日志分析配置
+analysis:
+  enabled: true
+  anomaly_detection: true
+  anomaly_sensitivity: 0.8
+  trend_analysis: true
+  correlation_analysis: true
+
+  # 分析周期
+  analysis_intervals:
+    - "1h"
+    - "1d"
+    - "1w"
+
+# 隐私和安全配置
+privacy:
+  mask_sensitive_data: true
+  sensitive_patterns:
+    - "password"
+    - "token"
+    - "secret"
+    - "key"
+    - "credit_card"
+  hash_pii: false  # Personally Identifiable Information
+
+# 性能配置
+performance:
+  async_logging: true
+  buffer_size: 8192
+  queue_size: 10000
+  thread_pool_size: 4
+
+# 外部集成配置
+integrations:
+  slack:
+    enabled: false
+    webhook_url: ""
+    channel: "#logs"
+
+  discord:
+    enabled: false
+    webhook_url: ""
+    channel: "logs"
+
+  pagerduty:
+    enabled: false
+    api_key: ""
+    service_id: ""
+
+
+
